@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+/*
+ * Pasteleria Colin — Family Pastelería design system.
+ *
+ * Brand personality: warm, cheerful, handmade, family-owned neighborhood
+ * bakery. Colorful without feeling childish; editorial food photography
+ * over flashy UI. Distinct from the studio/salon templates: terracotta +
+ * marigold + bakery-box pink on warm cream, hand-lettered display type,
+ * scalloped dividers, stamp badges, ticket-stub review cards.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 12px);
+
+  --font-sans: "Nunito", sans-serif;
+  --font-display: "Yeseva One", serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+}
+
+:root {
+  --radius: 1.25rem;
+  --background: #fbf1e4;
+  --foreground: #3a2418;
+  --card: #fffcf6;
+  --card-foreground: #3a2418;
+  --primary: #c1541f;
+  --primary-foreground: #fdf3e7;
+  --secondary: #f3ddb0;
+  --secondary-foreground: #3a2418;
+  --muted: #f0e2cb;
+  --muted-foreground: #7a5c42;
+  --accent: #d1477a;
+  --accent-foreground: #fdf3e7;
+  --border: #e6cca0;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+  }
+}
+
+@utility section-padding {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+@utility container-tight {
+  width: 100%;
+  max-width: 76rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+  padding: 0.85rem 1.75rem;
+  font-weight: 700;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+  box-shadow: 0 6px 0 0 color-mix(in oklab, var(--color-primary) 65%, black);
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@utility btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  padding: 0.75rem 1.65rem;
+  font-weight: 700;
+  transition: background-color 150ms ease, color 150ms ease;
+
+  &:hover {
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+}
+
+@utility pill-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  background-color: var(--color-accent);
+  color: var(--color-accent-foreground);
+  padding: 0.4rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+@utility stamp-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 8.5rem;
+  height: 8.5rem;
+  border-radius: 999px;
+  background-color: var(--color-card);
+  border: 2px dashed var(--color-primary);
+  color: var(--color-foreground);
+  padding: 0.5rem;
+  box-shadow: 0 8px 24px -8px rgb(58 36 24 / 0.35);
+}
+
+@utility ticket-card {
+  position: relative;
+  background-color: var(--color-card);
+  border: 1.5px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 10px 30px -12px rgb(58 36 24 / 0.2);
+}
+
+@utility menu-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+
+  & .menu-line {
+    flex: 1;
+    border-bottom: 2px dotted color-mix(in oklab, var(--color-primary-foreground) 40%, transparent);
+    margin-bottom: 0.35rem;
+  }
+}
+
+@utility polaroid {
+  background-color: white;
+  padding: 0.6rem 0.6rem 2rem;
+  border-radius: 0.35rem;
+  box-shadow: 0 12px 28px -10px rgb(58 36 24 / 0.35);
+}
+
+@utility checker-strip {
+  height: 0.9rem;
+  background-image: repeating-conic-gradient(
+    var(--color-primary) 0% 25%,
+    var(--color-secondary) 0% 50%
+  );
+  background-size: 1.2rem 1.2rem;
+}
